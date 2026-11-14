@@ -328,3 +328,54 @@ a {
   color: var(--gold);
   font-size: 1.05rem;
 }
+
+/* ---- score board ---- */
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.scoreboard {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreboard th,
+.scoreboard td {
+  padding: 9px 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.scoreboard thead th {
+  background: rgba(245, 196, 81, 0.12);
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.scoreboard tbody tr + tr td {
+  border-top: 1px solid rgba(245, 196, 81, 0.1);
+}
+
+.scoreboard .sb-name {
+  text-align: left;
+}
+
+.scoreboard .sb-bonus {
+  color: var(--gold);
+}
+
+.scoreboard .sb-total {
+  font-weight: 700;
+}
+
+.scoreboard .sb-me td {
+  background: linear-gradient(90deg, rgba(245, 196, 81, 0.28), rgba(245, 196, 81, 0.12));
+  color: #fff4d6;
+  font-weight: 700;
+}

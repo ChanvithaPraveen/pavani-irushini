@@ -12,14 +12,14 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://pavani-irushini.ve
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "පවනි ඉරුෂිනි | Hiru Star Season 5 – SUPER 30",
+  title: "පවනි ඉරුෂිනි | Hiru Star Season 5 – SUPER LEAGUE ROUND",
   description:
-    "සැප්තැම්බර් 13 ඉරිදා රාත්‍රී 7.30 සිට Hiru TV හි Hiru Star Season 5 SUPER 30 වටයේ පවනි ඉරුෂිනි. Hiru Star App එකෙන් කොළ මනාපය ලබා දෙන්න.",
+    "නොවැම්බර් 14, 22, 28 සහ 29 Hiru TV හි Hiru Star Season 5 SUPER LEAGUE වටයේ පවනි ඉරුෂිනි. Hiru Star App එකෙන් ඔබේ වටිනා මනාපය ලබා දෙන්න.",
   openGraph: {
-    title: "පවනි ඉරුෂිනි | Hiru Star Season 5 – SUPER 30",
+    title: "පවනි ඉරුෂිනි | Hiru Star Season 5 – SUPER LEAGUE ROUND",
     description:
-      "සැප්තැම්බර් 13 ඉරිදා රාත්‍රී 7.30 සිට Hiru TV – LIVE. කොළ මනාපය ලබා දෙන්න!",
-    images: ["/pawani-super30.jpeg"],
+      "නොවැම්බර් 14, 22, 28 සහ 29 – Hiru TV LIVE. Hiru Star App එකෙන් මනාපය ලබා දෙන්න!",
+    images: ["/pawani-super-league.jpeg"],
     type: "website",
   },
 };

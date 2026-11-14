@@ -1,10 +1,25 @@
 import Image from "next/image";
-import poster from "../public/pawani-super30.jpeg";
-import voteGuide from "../public/how-to-vote.jpeg";
+import poster from "../public/pawani-super-league.jpeg";
+import scoreboardImg from "../public/super-league-scoreboard.jpeg";
 import ShareActions from "./ShareActions";
 
 const ANDROID_URL = "https://hiru.lk/0gPGaM";
 const IOS_URL = "https://hiru.lk/3vaMCF";
+
+// Super League Round score board, after Battle 2 (official Hiru Star graphic).
+// Battles 3–6 not yet sung, so only Battle 1, Battle 2 and Bonus are shown.
+const SCOREBOARD = [
+  { name: "රුවන් චාමර", b1: 90, b2: 89, bonus: 10, total: 189 },
+  { name: "චානක එම්. දයාරත්න", b1: 84, b2: 89, bonus: 10, total: 183 },
+  { name: "පවනි ඉරුෂිනි", b1: 78, b2: 85, bonus: 5, total: 168, me: true },
+  { name: "කවිඳු යෙෂාන්", b1: 80, b2: 80, bonus: 0, total: 160 },
+  { name: "රවී ඩිලන්", b1: 69, b2: 63, bonus: 0, total: 132 },
+  { name: "තිශාන් සේමාල්", b1: 83, b2: 0, bonus: 5, total: 88 },
+  { name: "අයේෂා මධුෂානි", b1: 80, b2: 0, bonus: 0, total: 80 },
+  { name: "ඉන්දික රුවන්", b1: 0, b2: 0, bonus: 0, total: 0 },
+];
+
+const pad = (n) => String(n).padStart(2, "0");
 
 function DownloadIcon() {
   return (
@@ -33,7 +48,7 @@ export default function Home() {
       <div className="poster">
         <Image
           src={poster}
-          alt="පවනි ඉරුෂිනි – Hiru Star Season 5 SUPER 30, සැප්තැම්බර් 13 ඉරිදා"
+          alt="පවනි ඉරුෂිනි – Hiru Star Season 5 SUPER LEAGUE ROUND, නොවැම්බර් 14, 22, 28 සහ 29"
           priority
           placeholder="blur"
           sizes="(max-width: 720px) 100vw, 720px"
@@ -41,28 +56,78 @@ export default function Home() {
       </div>
 
       <section className="card">
-        <h1 className="headline">✨ සැප්තැම්බර් 13, මේ ඉරිදා! ✨</h1>
-        <p className="subhead">🌟 Hiru Star Season 5 – SUPER 30 🌟</p>
+        <h1 className="headline">🏆 SUPER LEAGUE ROUND 🏆</h1>
+        <p className="subhead">🌟 Hiru Star Season 5 🌟</p>
 
         <p className="body-text">
-          Super 30 වටයේ ආරම්භක දවසේම ගීතයක් ගයන්න මට අවස්ථාව
-          ලැබුණා. ❤️
+          ඔබේ ආදරය නිසා මම Super League වටය දක්වා ආවා. ❤️ මේ වටයේ ඉදිරි
+          තරග දවස් මෙන්න.
         </p>
 
         <ul className="facts">
-          <li>📅 සැප්තැම්බර් 13 – ඉරිදා</li>
-          <li>⏰ රාත්‍රී 7.30 සිට</li>
+          <li>📅 නොවැම්බර් 14, 22, 28 සහ 29</li>
           <li>📺 Hiru TV – LIVE</li>
         </ul>
 
         <p className="body-text">
-          මම ගායනා කරන වෙලාවේ ඔබේ කොළ මනාපය දෙන්න පුළුවන් වෙන්නේ Hiru Star App
-          එකෙන් විතරයි. 💚
+          ඔබේ වටිනා මනාපය මට දෙන්න පුළුවන් Hiru Star App එකෙන්. 💚
         </p>
       </section>
 
+      <section className="card" id="scoreboard">
+        <h2 className="section-title">📊 Score Board – ඉහළම තරගකරුවන් අතර</h2>
+
+        <p className="body-text">
+          Battle 2 අවසානයේ ලකුණු 168ක් එක්ක මම ඉහළම තරගකරුවන් තුන්දෙනා අතර
+          ඉන්නවා. ඉදිරි Battles වලදීත් ඔබේ සහය මට ඕනේ. 🙏
+        </p>
+
+        <div className="table-wrap">
+          <table className="scoreboard">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col" className="sb-name">තරගකරු</th>
+                <th scope="col">B1</th>
+                <th scope="col">B2</th>
+                <th scope="col">Bonus</th>
+                <th scope="col">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SCOREBOARD.map((row, i) => (
+                <tr key={row.name} className={row.me ? "sb-me" : undefined}>
+                  <td>{i + 1}</td>
+                  <td className="sb-name">
+                    {row.name}
+                    {row.me && " ⭐"}
+                  </td>
+                  <td>{pad(row.b1)}</td>
+                  <td>{pad(row.b2)}</td>
+                  <td className="sb-bonus">{pad(row.bonus)}</td>
+                  <td className="sb-total">{pad(row.total)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <figure className="media">
+          <Image
+            className="guide-img"
+            src={scoreboardImg}
+            alt="Hiru Star Super League Round Score Board – Battle 2 අවසානයේ"
+            placeholder="blur"
+            sizes="(max-width: 720px) 100vw, 720px"
+          />
+          <figcaption className="media-caption">
+            Hiru Star නිල Score Board එක
+          </figcaption>
+        </figure>
+      </section>
+
       <section className="card" id="download">
-        <h2 className="section-title">📲 පියවර 1 – App එක Download කරගන්න</h2>
+        <h2 className="section-title">📲 App එක Download කරගන්න</h2>
 
         <p className="body-text">
           ඔබේ දුරකථනයට ගැලපෙන බොත්තම එබුවාම කෙලින්ම App එක ලැබෙනවා.
@@ -103,7 +168,7 @@ export default function Home() {
             controls
             playsInline
             preload="metadata"
-            poster="/pawani-super30.jpeg"
+            poster="/pawani-super-league.jpeg"
           />
           <figcaption className="media-caption">
             🎬 Download කරගන්නේ කොහොමද කියලා මේ පොඩි වීඩියෝ එකෙන් බලන්න
@@ -111,27 +176,13 @@ export default function Home() {
         </figure>
       </section>
 
-      <section className="card" id="vote">
-        <h2 className="section-title">💚 පියවර 2 – මනාපය දෙන්නේ කොහොමද?</h2>
-
-        <figure className="media media-flush">
-          <Image
-            className="guide-img"
-            src={voteGuide}
-            alt="Hiru Star තරගයේදී පවනි සඳහා Vote කරන ආකාරය පිළිබඳ උපදෙස්"
-            placeholder="blur"
-            sizes="(max-width: 720px) 100vw, 720px"
-          />
-        </figure>
-      </section>
-
       <section className="card">
         <p className="body-text">
-          ඔබ මට දුන්න ආදරය, ආශිර්වාදය නිසා, හදවතින්ම ඔබට ස්තූතියි.
+          මෙතෙක් ඔබ දුන්න ආදරයට, ආශිර්වාදයට හදවතින්ම ස්තූතියි.
         </p>
         <p className="body-text">
-          මේ වටයේදීත් ඔබේ උදව්ව මට ලැබෙයි කියලා ඉතාම නිහතමානීව බලාපොරොත්තු
-          වෙනවා. ❤️
+          Super League වටයේදීත් ඔබේ මනාපය මට ලැබෙයි කියලා ඉතාම නිහතමානීව
+          බලාපොරොත්තු වෙනවා. එකතු වෙමු! ❤️
         </p>
         <p className="sign-off">- පවනි ඉරුෂිනි</p>
       </section>
@@ -141,7 +192,7 @@ export default function Home() {
         <ShareActions />
       </section>
 
-      <p className="tags">#PawaniIrushini #HiruStarSeason05 #HiruStar</p>
+      <p className="tags">#PawaniIrushini #HiruStarSeason05 #HiruStar #SuperLeague</p>
     </main>
   );
 }
