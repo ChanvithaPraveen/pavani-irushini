@@ -66,7 +66,7 @@ export default function Home() {
 
         <ul className="facts">
           <li>📅 නොවැම්බර් 14, 22, 28 සහ 29</li>
-          <li>📺 Hiru TV – LIVE</li>
+          <li>📺 රාත්‍රී 7.30 ට Hiru TV – LIVE</li>
         </ul>
 
         <p className="body-text">
