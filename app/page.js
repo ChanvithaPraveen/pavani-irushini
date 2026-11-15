@@ -1,22 +1,23 @@
 import Image from "next/image";
 import poster from "../public/pawani-super-league.jpeg";
 import scoreboardImg from "../public/super-league-scoreboard.jpeg";
+import voteGuide from "../public/how-to-vote.jpeg";
 import ShareActions from "./ShareActions";
 
 const ANDROID_URL = "https://hiru.lk/0gPGaM";
 const IOS_URL = "https://hiru.lk/3vaMCF";
 
-// Super League Round score board, after Battle 2 (official Hiru Star graphic).
-// Battles 3–6 not yet sung, so only Battle 1, Battle 2 and Bonus are shown.
+// Super League Round score board, after Battle 3 (official Hiru Star graphic).
+// Battles 4–6 not yet sung, so only Battles 1–3 and Bonus are shown.
 const SCOREBOARD = [
-  { name: "රුවන් චාමර", b1: 90, b2: 89, bonus: 10, total: 189 },
-  { name: "චානක එම්. දයාරත්න", b1: 84, b2: 89, bonus: 10, total: 183 },
-  { name: "පවනි ඉරුෂිනි", b1: 78, b2: 85, bonus: 5, total: 168, me: true },
-  { name: "කවිඳු යෙෂාන්", b1: 80, b2: 80, bonus: 0, total: 160 },
-  { name: "රවී ඩිලන්", b1: 69, b2: 63, bonus: 0, total: 132 },
-  { name: "තිශාන් සේමාල්", b1: 83, b2: 0, bonus: 5, total: 88 },
-  { name: "අයේෂා මධුෂානි", b1: 80, b2: 0, bonus: 0, total: 80 },
-  { name: "ඉන්දික රුවන්", b1: 0, b2: 0, bonus: 0, total: 0 },
+  { name: "චානක එම්. දයාරත්න", b1: 84, b2: 89, b3: 87, bonus: 15, total: 275 },
+  { name: "පවනි ඉරුෂිනි", b1: 78, b2: 85, b3: 86, bonus: 10, total: 259, me: true },
+  { name: "කවිඳු යෙෂාන්", b1: 80, b2: 80, b3: 87, bonus: 5, total: 252 },
+  { name: "රවී ඩිලන්", b1: 69, b2: 63, b3: 63, bonus: 0, total: 195 },
+  { name: "රුවන් චාමර", b1: 90, b2: 89, b3: 0, bonus: 10, total: 189 },
+  { name: "අයේෂා මධුෂානි", b1: 80, b2: 80, b3: 0, bonus: 0, total: 160 },
+  { name: "තිශාන් සේමාල්", b1: 83, b2: 0, b3: 0, bonus: 5, total: 88 },
+  { name: "ඉන්දික රුවන්", b1: 83, b2: 0, b3: 0, bonus: 0, total: 83 },
 ];
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -78,8 +79,8 @@ export default function Home() {
         <h2 className="section-title">📊 Score Board – ඉහළම තරගකරුවන් අතර</h2>
 
         <p className="body-text">
-          Battle 2 අවසානයේ ලකුණු 168ක් එක්ක මම ඉහළම තරගකරුවන් තුන්දෙනා අතර
-          ඉන්නවා. ඉදිරි Battles වලදීත් ඔබේ සහය මට ඕනේ. 🙏
+          ඔබේ සහය නිසා Battle 3 අවසානයේ ලකුණු 259ක් එක්ක මම දෙවැනි තැනේ
+          ඉන්නවා. 🥈 ඉදිරි Battles වලදීත් ඔබේ සහය මට ඕනේ. 🙏
         </p>
 
         <div className="table-wrap">
@@ -90,6 +91,7 @@ export default function Home() {
                 <th scope="col" className="sb-name">තරගකරු</th>
                 <th scope="col">B1</th>
                 <th scope="col">B2</th>
+                <th scope="col">B3</th>
                 <th scope="col">Bonus</th>
                 <th scope="col">Total</th>
               </tr>
@@ -104,6 +106,7 @@ export default function Home() {
                   </td>
                   <td>{pad(row.b1)}</td>
                   <td>{pad(row.b2)}</td>
+                  <td>{pad(row.b3)}</td>
                   <td className="sb-bonus">{pad(row.bonus)}</td>
                   <td className="sb-total">{pad(row.total)}</td>
                 </tr>
@@ -116,7 +119,7 @@ export default function Home() {
           <Image
             className="guide-img"
             src={scoreboardImg}
-            alt="Hiru Star Super League Round Score Board – Battle 2 අවසානයේ"
+            alt="Hiru Star Super League Round Score Board – Battle 3 අවසානයේ"
             placeholder="blur"
             sizes="(max-width: 720px) 100vw, 720px"
           />
@@ -127,7 +130,7 @@ export default function Home() {
       </section>
 
       <section className="card" id="download">
-        <h2 className="section-title">📲 App එක Download කරගන්න</h2>
+        <h2 className="section-title">📲 පියවර 1 – App එක Download කරගන්න</h2>
 
         <p className="body-text">
           ඔබේ දුරකථනයට ගැලපෙන බොත්තම එබුවාම කෙලින්ම App එක ලැබෙනවා.
@@ -173,6 +176,20 @@ export default function Home() {
           <figcaption className="media-caption">
             🎬 Download කරගන්නේ කොහොමද කියලා මේ පොඩි වීඩියෝ එකෙන් බලන්න
           </figcaption>
+        </figure>
+      </section>
+
+      <section className="card" id="vote">
+        <h2 className="section-title">💚 පියවර 2 – මනාපය දෙන්නේ කොහොමද?</h2>
+
+        <figure className="media media-flush">
+          <Image
+            className="guide-img"
+            src={voteGuide}
+            alt="Hiru Star App එක Download කර පවනි සඳහා Vote කරන ආකාරය පිළිබඳ උපදෙස්"
+            placeholder="blur"
+            sizes="(max-width: 720px) 100vw, 720px"
+          />
         </figure>
       </section>
 
