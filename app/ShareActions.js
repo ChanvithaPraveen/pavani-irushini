@@ -5,8 +5,10 @@ import QRCode from "qrcode";
 
 const FALLBACK_URL = "https://pavani-irushini.vercel.app";
 
+const SHARE_TITLE = "පවනි ඉරුෂිනි | Hiru Star Season 5 – SUPER 24";
+
 const SHARE_TEXT =
-  "🏆 Hiru Star Season 5 – SUPER LEAGUE ROUND! නොවැම්බර් 14, 22, 28 සහ 29 Hiru TV එකේ මම ගායනා කරනවා. පුළුවන් නම් Hiru Star App එකෙන් ඔබේ වටිනා මනාපය මට දෙන්න. 💚 – පවනි ඉරුෂිනි";
+  "🎄 Hiru Star Season 5 – SUPER 24! අද (දෙසැම්බර් 19) සෙනසුරාදා රාත්‍රී 7.30 ට Hiru TV එකේ සජීවීව මම ගායනා කරනවා. පුළුවන් නම් Hiru Star App එකෙන් ඔබේ වටිනා මනාපය මට දෙන්න. 💚 – පවනි ඉරුෂිනි";
 
 export default function ShareActions() {
   const [url, setUrl] = useState(FALLBACK_URL);
@@ -64,7 +66,7 @@ export default function ShareActions() {
   async function nativeShare() {
     try {
       await navigator.share({
-        title: "පවනි ඉරුෂිනි | Hiru Star Season 5 – SUPER LEAGUE ROUND",
+        title: SHARE_TITLE,
         text: SHARE_TEXT,
         url,
       });
