@@ -22,6 +22,20 @@ always point at whatever domain the site is actually served from — no rebuild
 needed after a domain change. `public/qr.png` is only the fallback shown before
 the browser draws the live QR.
 
+## Visit count
+
+The small unlabelled number in the top-right corner is the visit count, from
+the free [Abacus](https://abacus.jsn.cam) counter (namespace `pg-a7k3q9wz`,
+key `visits`). Each browser tab session counts once, so refreshing does not add
+to it. On localhost the page only reads the count, so local testing never
+changes it. Check it any time:
+
+```bash
+curl https://abacus.jasoncameron.dev/get/pg-a7k3q9wz/visits
+```
+
+If the counter service is unreachable the number is simply hidden.
+
 ## Stack
 
 - Next.js 16 (App Router)
@@ -67,6 +81,7 @@ vercel --prod
 | --- | --- |
 | `app/page.js` | The page: poster, Sinhala caption, download and vote steps |
 | `app/ShareActions.js` | Client component: copy URL, QR download, share |
+| `app/VisitCount.js` | Client component: visit count in the top-right corner |
 | `app/layout.js` | Metadata, Open Graph / Twitter tags, Sinhala font |
 | `app/globals.css` | Gold/black theme styling |
 | `public/pawani-super24.jpeg` | Current poster (SUPER 24) |

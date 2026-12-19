@@ -2,6 +2,7 @@ import Image from "next/image";
 import poster from "../public/pawani-super24.jpeg";
 import voteGuide from "../public/how-to-vote.jpeg";
 import ShareActions from "./ShareActions";
+import VisitCount from "./VisitCount";
 
 const ANDROID_URL = "https://hiru.lk/0gPGaM";
 const IOS_URL = "https://hiru.lk/3vaMCF";
@@ -30,6 +31,7 @@ function DownloadIcon() {
 export default function Home() {
   return (
     <main className="page">
+      <VisitCount />
       <div className="poster">
         <Image
           src={poster}

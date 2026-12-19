@@ -44,9 +44,25 @@ a {
 }
 
 .page {
+  position: relative;
   max-width: 720px;
   margin: 0 auto;
   padding: 24px 18px 64px;
+}
+
+/* Small number in the top-right corner, in the gap above the poster. */
+.visit-count {
+  position: absolute;
+  top: 4px;
+  right: 20px;
+  font-size: 0.72rem;
+  line-height: 16px;
+  color: var(--muted);
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  user-select: none;
 }
 
 .poster {
