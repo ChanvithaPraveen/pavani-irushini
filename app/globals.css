@@ -73,10 +73,16 @@ a {
   line-height: 0;
 }
 
-.poster img {
+.poster img,
+.poster video {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.poster-video {
+  margin-top: 16px;
+  background: #000;
 }
 
 .card {

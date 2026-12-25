@@ -1,5 +1,5 @@
 import Image from "next/image";
-import poster from "../public/pawani-super24.jpeg";
+import poster from "../public/pawani-super18.jpeg";
 import voteGuide from "../public/how-to-vote.jpeg";
 import ShareActions from "./ShareActions";
 import VisitCount from "./VisitCount";
@@ -35,23 +35,37 @@ export default function Home() {
       <div className="poster">
         <Image
           src={poster}
-          alt="පවනි ඉරුෂිනි – Hiru Star Season 5 SUPER 24, අද (දෙසැම්බර් 19) සෙනසුරාදා රාත්‍රී 7.30 Hiru TV සජීවීව"
+          alt="පවනි ඉරුෂිනි – Hiru Star Season 5 SUPER 18, ජනවාරි 2 සෙනසුරාදා රාත්‍රී 7.30 Hiru TV සජීවීව. ඔබේ වටිනා මනාපය දෙන්න!"
           priority
           placeholder="blur"
           sizes="(max-width: 720px) 100vw, 720px"
         />
       </div>
 
+      <div className="poster poster-video">
+        <video
+          src="/pawani-super18.mp4"
+          poster="/pawani-super18-cover.jpg"
+          width={1920}
+          height={960}
+          controls
+          playsInline
+          preload="metadata"
+          aria-label="පවනි ඉරුෂිනි – Hiru Star SUPER 18 වීඩියෝව"
+        />
+      </div>
+
       <section className="card">
-        <h1 className="headline">🎄 SUPER 24 🎄</h1>
+        <h1 className="headline">🎆 SUPER 18 🎆</h1>
         <p className="subhead">🌟 Hiru Star Season 5 🌟</p>
 
         <p className="body-text">
-          ඔබේ ආදරය නිසා මම Super 24 වටයට ආවා. ❤️ අද රෑ මම ගායනා කරනවා.
+          ඔබේ ආදරය නිසා මම සුපිරි 18 දෙනා අතරට ආවා. ❤️ සුපිරි 15 දෙනා අතරට
+          යන්නත් ඔබේ සහය මට ඕනේ.
         </p>
 
         <ul className="facts">
-          <li>📅 අද – දෙසැම්බර් 19, සෙනසුරාදා</li>
+          <li>📅 2027 ජනවාරි 2 – සෙනසුරාදා</li>
           <li>📺 රාත්‍රී 7.30 ට Hiru TV – LIVE</li>
         </ul>
 
@@ -102,7 +116,9 @@ export default function Home() {
             controls
             playsInline
             preload="metadata"
-            poster="/pawani-super24.jpeg"
+            poster="/how-to-download-cover.jpg"
+            width={372}
+            height={848}
           />
           <figcaption className="media-caption">
             🎬 Download කරගන්නේ කොහොමද කියලා මේ පොඩි වීඩියෝ එකෙන් බලන්න
@@ -129,7 +145,7 @@ export default function Home() {
           මෙතෙක් ඔබ දුන්න ආදරයට, ආශීර්වාදයට හදවතින්ම ස්තූතියි.
         </p>
         <p className="body-text">
-          Super 24 වටයේදීත් ඔබේ මනාපය මට ලැබෙයි කියලා ඉතාම නිහතමානීව
+          Super 18 වටයේදීත් ඔබේ මනාපය මට ලැබෙයි කියලා ඉතාම නිහතමානීව
           බලාපොරොත්තු වෙනවා. එකතු වෙමු! ❤️
         </p>
         <p className="sign-off">- පවනි ඉරුෂිනි</p>
@@ -140,7 +156,7 @@ export default function Home() {
         <ShareActions />
       </section>
 
-      <p className="tags">#PawaniIrushini #HiruStarSeason05 #HiruStar #Super24</p>
+      <p className="tags">#PawaniIrushini #HiruStarSeason05 #HiruStar #Super18</p>
     </main>
   );
 }

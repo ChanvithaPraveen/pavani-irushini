@@ -1,11 +1,12 @@
-# පවනි ඉරුෂිනි — Hiru Star Season 5 (SUPER 24)
+# පවනි ඉරුෂිනි — Hiru Star Season 5 (SUPER 18)
 
-Single-page Next.js site promoting Pawani Irushini's SUPER 24 performance on
-Hiru TV (Saturday, December 19, 7.30 pm, live), with the poster, the Sinhala
-caption, app download links, the voting guide, and a share section.
+Single-page Next.js site promoting Pawani Irushini's SUPER 18 performance on
+Hiru TV (Saturday, January 2, 2027, 7.30 pm, live), with the poster, the
+promo video, the Sinhala caption, app download links, the voting guide, and a
+share section.
 
 Copy from earlier rounds lives in `archive/` (`super-30.md`,
-`super-league.md`).
+`super-league.md`, `super-24.md`).
 
 ## Share features
 
@@ -35,6 +36,18 @@ curl https://abacus.jasoncameron.dev/get/pg-a7k3q9wz/visits
 ```
 
 If the counter service is unreachable the number is simply hidden.
+
+## Videos
+
+Source promo videos are too big to serve as-is (the SUPER 18 one is 4800×2400
+and 122 MB: over GitHub's 100 MB file limit and beyond what most phones can
+decode). Make a web copy first:
+
+```bash
+ffmpeg -i source.mp4 -vf "scale=1920:-2:flags=lanczos" \
+  -c:v libx264 -profile:v high -level 4.1 -preset slow -crf 22 \
+  -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 160k public/name.mp4
+```
 
 ## Stack
 
@@ -84,9 +97,10 @@ vercel --prod
 | `app/VisitCount.js` | Client component: visit count in the top-right corner |
 | `app/layout.js` | Metadata, Open Graph / Twitter tags, Sinhala font |
 | `app/globals.css` | Gold/black theme styling |
-| `public/pawani-super24.jpeg` | Current poster (SUPER 24) |
+| `public/pawani-super18.jpeg` | Current poster (SUPER 18) |
+| `public/pawani-super18.mp4`, `-cover.jpg` | Promo video under the poster (1920×960 web copy) and its cover frame |
 | `public/how-to-vote.jpeg` | Official voting guide |
-| `public/how-to-download.mp4` | App download walkthrough |
+| `public/how-to-download.mp4`, `-cover.jpg` | App download walkthrough and its cover frame |
 | `archive/*.md` | Copy from earlier rounds |
 | `public/qr.png`, `public/qr.svg` | Generated QR code |
 | `scripts/generate-qr.mjs` | QR generator |

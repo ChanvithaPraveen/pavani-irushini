@@ -10,21 +10,21 @@ const sinhala = Noto_Sans_Sinhala({
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://pavani-irushini.vercel.app";
 
-const TITLE = "පවනි ඉරුෂිනි | Hiru Star Season 5 – SUPER 24";
+const TITLE = "පවනි ඉරුෂිනි | Hiru Star Season 5 – SUPER 18";
 const OG_DESCRIPTION =
-  "අද (දෙසැම්බර් 19) සෙනසුරාදා රාත්‍රී 7.30 Hiru TV – LIVE. Hiru Star App එකෙන් පවනිට ඔබේ වටිනා මනාපය ලබා දෙන්න!";
+  "2027 ජනවාරි 2 සෙනසුරාදා රාත්‍රී 7.30 Hiru TV – LIVE. Hiru Star App එකෙන් පවනිට ඔබේ වටිනා මනාපය ලබා දෙන්න!";
 const OG_IMAGE = {
-  url: "/pawani-super24.jpeg",
-  width: 1145,
-  height: 1374,
-  alt: "පවනි ඉරුෂිනි – Hiru Star Season 5 SUPER 24",
+  url: "/pawani-super18.jpeg",
+  width: 1774,
+  height: 887,
+  alt: "පවනි ඉරුෂිනි – Hiru Star Season 5 SUPER 18",
 };
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description:
-    "දෙසැම්බර් 19 සෙනසුරාදා රාත්‍රී 7.30 ට Hiru TV හි Hiru Star Season 5 SUPER 24 වටයේ පවනි ඉරුෂිනි. Hiru Star App එකෙන් ඔබේ වටිනා මනාපය ලබා දෙන්න.",
+    "2027 ජනවාරි 2 සෙනසුරාදා රාත්‍රී 7.30 ට Hiru TV හි Hiru Star Season 5 SUPER 18 වටයේ පවනි ඉරුෂිනි. Hiru Star App එකෙන් ඔබේ වටිනා මනාපය ලබා දෙන්න.",
   openGraph: {
     title: TITLE,
     description: OG_DESCRIPTION,
